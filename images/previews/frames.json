@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-07T15:45:45.303Z",
+  "updated": "2026-12-14T21:13:14.298Z",
   "sites": {
     "brainly": {
       "url": "https://brainlyai.me/",
-      "frameable": true
+      "frameable": false
     },
     "devprep": {
       "url": "https://dev-prep-frontend.vercel.app/",
