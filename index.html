@@ -31,6 +31,7 @@
 	</script>
 	
 	<link rel="stylesheet" href="/css/journey.css">
+	<link rel="stylesheet" href="/css/skills.css">
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
@@ -1601,6 +1602,46 @@
 </div>
 </template>
 <script src="/js/journey.js"></script>
+
+<!-- "Technical skills": a garden shown inside #skills in place of the original list. Edit the text here.
+     Each skill becomes a leaf, the first one nearest the ground. data-bloom: how open the lily gets
+     (0 to 140), data-scale: its size, data-flip: mirrored. -->
+<template id="skills-template">
+<div class="gd">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gd-light"><stop stop-color="#5d7c33"/><stop offset="1" stop-color="#86a351"/></linearGradient>
+    <linearGradient id="gd-dark"><stop stop-color="#2c4319"/><stop offset="1" stop-color="#4f6d2c"/></linearGradient>
+  </defs></svg>
+  <h2>Technical skills</h2>
+  <div class="gd-field">
+    <section class="gd-plant" data-bloom="100" data-scale="0.94" data-flip>
+      <h3>Languages</h3>
+      <ul><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
+    </section>
+    <section class="gd-plant" data-bloom="74" data-scale="0.88" data-flip>
+      <h3>Frontend</h3>
+      <ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul>
+    </section>
+    <section class="gd-plant" data-bloom="124" data-scale="1">
+      <h3>Backend</h3>
+      <ul><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>WebSockets</li><li>JWT Auth</li><li>Zod</li></ul>
+    </section>
+    <section class="gd-plant" data-bloom="86" data-scale="0.93" data-flip>
+      <h3>Databases and ORM</h3>
+      <ul><li>PostgreSQL</li><li>MongoDB</li><li>Prisma ORM</li><li>Vector Search</li></ul>
+    </section>
+    <section class="gd-plant" data-bloom="112" data-scale="0.97">
+      <h3>AI integration</h3>
+      <ul><li>Gemini API</li><li>Groq Whisper</li><li>RAG</li><li>Semantic Search</li><li>LLM Prompt Engineering</li></ul>
+    </section>
+    <section class="gd-plant" data-bloom="140" data-scale="1.1">
+      <h3>Engineering practices</h3>
+      <ul><li>Git</li><li>GitHub</li><li>Postman</li><li>pnpm</li><li>Turborepo</li><li>Vercel</li><li>Railway</li><li>VS Code</li><li>AWS</li></ul>
+    </section>
+  </div>
+</div>
+</template>
+<script src="/js/skills.js"></script>
 
 <!-- Projects section: scroll reveals and hover light (cards themselves unchanged) -->
 <style>

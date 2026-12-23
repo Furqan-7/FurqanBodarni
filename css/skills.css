@@ -1,0 +1,39 @@
+/* "Technical skills" garden. Markup: <template id="skills-template"> in index.html. Logic: js/skills.js,
+   which also sets every position, because it depends on the screen and on how long the names are. */
+
+/* The original list stays in the page for React, but the garden takes its place. */
+html.gd-on #skills > .framer-18l2a0g { display: none; }
+
+.gd {
+  --gd-text: #f0f0e4;
+  position: relative; align-self: stretch; margin: 0 -20px; text-align: left; color: var(--gd-text);
+  font-family: "Helvetica Neue LT Pro 55 Roman", "Helvetica Neue LT Pro 55 Roman Placeholder", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.gd h2, .gd h3, .gd ul { margin: 0; padding: 0; font-weight: 400; }
+.gd ul { list-style: none; }
+.gd h2 {
+  position: absolute; z-index: 1; left: var(--gd-pad); top: clamp(32px, 6vh, 56px); max-width: 5.6em; color: #d9d9c8;
+  font-size: min(7.2vw, 10.4vh, 112px); line-height: .94; letter-spacing: -.05em; text-transform: uppercase;
+}
+.gd-field { position: relative; overflow: hidden; }
+
+/* Mist along the ground, one band per row of flowers */
+.gd-ground { position: absolute; left: 0; right: 0; height: 420px; margin-top: -290px; border: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(58, 78, 80, .28) 48%, rgba(72, 95, 97, .72) 69%, rgba(72, 95, 97, .5) 78%, transparent); }
+.gd-ground::after { content: ""; position: absolute; left: 0; right: 0; top: 290px; height: 1px; background: rgba(217, 217, 200, .35); }
+
+.gd-plant { position: absolute; transition: opacity .45s ease; }
+.gd-plant h3 { position: absolute; top: calc(100% + 18px); width: max-content; line-height: 1.08; letter-spacing: -.035em; }
+.gd-plant li { position: absolute; width: max-content; line-height: 1.2; letter-spacing: -.012em; }
+/* Everything that grows is cut off at the ground, so it comes up out of it */
+.gd-grow { position: absolute; inset: 0; clip-path: inset(-600px -300px 0 -300px); }
+.gd-grow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
+.gd-grow canvas { position: absolute; left: 0; top: 0; -webkit-mask: linear-gradient(#000 95%, transparent); mask: linear-gradient(#000 95%, transparent); }
+
+/* Pointing at a flower (or tapping it) quiets the others */
+.gd.has-focus .gd-plant:not(.is-focus) { opacity: .38; }
+
+@media (max-width: 1099.98px) {
+  .gd h2 { position: static; padding: 40px var(--gd-pad) 0; font-size: clamp(50px, 16.6vw, 104px); }
+}
+@media (max-width: 809.98px) { .gd { margin: 0 -16px; } }
