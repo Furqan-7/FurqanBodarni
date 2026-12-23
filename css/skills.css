@@ -1,80 +1,39 @@
-/* "Technical skills" section. Markup: <template id="skills-template"> in index.html. Logic: js/skills.js. */
+/* "Technical skills" garden. Markup: <template id="skills-template"> in index.html. Logic: js/skills.js,
+   which also sets every position, because it depends on the screen and on how long the names are. */
 
-/* The original list stays in the page for React, but this section takes its place. */
-html.sk-on #skills .skills-container { display: none; }
-html.sk-on .framer-Kh64q, html.sk-on #skills { overflow: clip; } /* "hidden" would stop the project list from sticking */
+/* The original list stays in the page for React, but the garden takes its place. */
+html.gd-on #skills > .framer-18l2a0g { display: none; }
 
-.sk {
-  --sk-cream: #d9d9c8;
-  --sk-grey: #919e9e;
-  --sk-line: rgba(217, 217, 200, .18);
-  --sk-ease: cubic-bezier(.16, 1, .3, 1);
-  display: grid; grid-template-columns: minmax(360px, 34%) 1fr; column-gap: 40px; align-items: start;
-  width: 100%; max-width: 1640px; margin: 0 auto; padding: 60px 0 20px; text-align: left; color: var(--sk-cream);
+.gd {
+  --gd-text: #f0f0e4;
+  position: relative; align-self: stretch; margin: 0 -20px; text-align: left; color: var(--gd-text);
   font-family: "Helvetica Neue LT Pro 55 Roman", "Helvetica Neue LT Pro 55 Roman Placeholder", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-.sk *, .sk *::before { box-sizing: border-box; }
-.sk h2, .sk h3, .sk p, .sk ul { margin: 0; padding: 0; font-weight: 400; }
-.sk ul { list-style: none; }
-
-/* Left: title and projects */
-.sk-side { position: sticky; top: 48px; }
-.sk h2 { font-size: clamp(56px, 5.55vw, 80px); line-height: 1; letter-spacing: -.04em; text-transform: uppercase; }
-.sk-hint { margin-top: 28px !important; font-size: 17px; line-height: 1.4; color: rgba(217, 217, 200, .78); }
-.sk-projects { margin-top: 18px !important; }
-.sk-projects button {
-  display: flex; align-items: center; gap: 12px; padding: 7px 0; min-height: 44px;
-  font: inherit; font-size: 27px; line-height: 1.1; letter-spacing: -.03em; text-transform: uppercase; text-align: left;
-  color: var(--sk-cream); background: none; border: 0; cursor: pointer;
-  transition: opacity .35s ease, translate .5s var(--sk-ease); translate: -30px 0;
+.gd h2, .gd h3, .gd ul { margin: 0; padding: 0; font-weight: 400; }
+.gd ul { list-style: none; }
+.gd h2 {
+  position: absolute; z-index: 1; left: var(--gd-pad); top: clamp(32px, 6vh, 56px); max-width: 5.6em; color: #d9d9c8;
+  font-size: min(7.2vw, 10.4vh, 112px); line-height: .94; letter-spacing: -.05em; text-transform: uppercase;
 }
-.sk-projects svg { flex: none; width: 18px; height: 18px; fill: currentColor; scale: 0; rotate: -90deg; transition: scale .5s var(--sk-ease), rotate .7s var(--sk-ease); }
-.sk-projects button.is-lit { translate: 0 0; }
-.sk-projects button.is-lit svg { scale: 1; rotate: 0deg; }
-.sk.has-focus .sk-projects button:not(.is-lit) { opacity: .38; }
-.sk button:focus-visible, .sk-note a:focus-visible { outline: 2px solid var(--sk-cream); outline-offset: 4px; border-radius: 4px; }
-.sk-note { min-height: 48px; margin-top: 16px !important; font-size: 16px; line-height: 1.5; color: var(--sk-grey); }
-.sk-note a { color: var(--sk-cream); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.gd-field { position: relative; overflow: hidden; }
 
-/* Right: the index */
-.sk-row { position: relative; display: grid; grid-template-columns: 168px 1fr; column-gap: 24px; padding: 26px 0 30px; }
-.sk-row::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--sk-line); transform-origin: left; }
-.sk-row h3 { font-size: 16px; line-height: 1.35; padding-top: .5em; color: var(--sk-grey); }
-.sk-row ul { display: flex; flex-wrap: wrap; column-gap: .82em; row-gap: .14em; font-size: clamp(30px, 2.85vw, 44px); line-height: 1.12; letter-spacing: -.04em; text-transform: uppercase; }
-.sk-row li { transition: opacity .4s ease; }
-.sk-row li button { font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-.sk-row li span { white-space: nowrap; }
-.sk-row li svg { width: .36em; height: .36em; margin: 0 -.46em 0 .1em; vertical-align: .36em; fill: currentColor; scale: 0; rotate: -90deg; transition: scale .45s var(--sk-ease), rotate .7s var(--sk-ease); }
-.sk.has-focus .sk-row li:not(.is-lit) { opacity: .26; }
-.sk.has-focus .sk-row li.is-lit svg { scale: 1; rotate: 0deg; }
+/* Mist along the ground, one band per row of flowers */
+.gd-ground { position: absolute; left: 0; right: 0; height: 420px; margin-top: -290px; border: 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(58, 78, 80, .28) 48%, rgba(72, 95, 97, .72) 69%, rgba(72, 95, 97, .5) 78%, transparent); }
+.gd-ground::after { content: ""; position: absolute; left: 0; right: 0; top: 290px; height: 1px; background: rgba(217, 217, 200, .35); }
 
-/* Rows arrive once: the line draws, then the names rise */
-.sk-motion .sk-row::before { transform: scaleX(0); transition: transform 1.2s var(--sk-ease); }
-.sk-motion .sk-row h3 { opacity: 0; transition: opacity .8s ease .15s; }
-.sk-motion .sk-row li { opacity: 0; translate: 0 22px; transition: opacity .7s ease calc(120ms + var(--i) * 45ms), translate .9s var(--sk-ease) calc(120ms + var(--i) * 45ms); }
-.sk-motion .sk-row.is-in::before { transform: none; }
-.sk-motion .sk-row.is-in h3, .sk-motion .sk-row.is-in li { opacity: 1; translate: 0 0; }
+.gd-plant { position: absolute; transition: opacity .45s ease; }
+.gd-plant h3 { position: absolute; top: calc(100% + 18px); width: max-content; line-height: 1.08; letter-spacing: -.035em; }
+.gd-plant li { position: absolute; width: max-content; line-height: 1.2; letter-spacing: -.012em; }
+/* Everything that grows is cut off at the ground, so it comes up out of it */
+.gd-grow { position: absolute; inset: 0; clip-path: inset(-600px -300px 0 -300px); }
+.gd-grow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; }
+.gd-grow canvas { position: absolute; left: 0; top: 0; -webkit-mask: linear-gradient(#000 95%, transparent); mask: linear-gradient(#000 95%, transparent); }
+
+/* Pointing at a flower (or tapping it) quiets the others */
+.gd.has-focus .gd-plant:not(.is-focus) { opacity: .38; }
 
 @media (max-width: 1099.98px) {
-  .sk { display: block; padding-top: 40px; }
-  .sk-side { position: static; display: contents; }
-  .sk h2 { font-size: clamp(32px, 10.3vw, 64px); }
-  .sk-hint { margin-top: 16px !important; font-size: 16px; }
-  /* Projects become one line that stays in reach while the index scrolls under it */
-  .sk-projects {
-    position: sticky; top: 0; z-index: 2; display: flex; gap: 22px; margin: 14px -16px 0 !important; padding: 8px 16px !important;
-    overflow-x: auto; scrollbar-width: none; background: #020407; overscroll-behavior-x: contain;
-  }
-  .sk-projects::-webkit-scrollbar { display: none; }
-  .sk-projects li { flex: none; }
-  .sk-projects button { font-size: 19px; gap: 8px; translate: none; white-space: nowrap; }
-  .sk-projects svg { width: 13px; height: 13px; margin-right: -21px; transition: scale .5s var(--sk-ease), rotate .7s var(--sk-ease), margin .5s var(--sk-ease); }
-  .sk-projects button.is-lit svg { margin-right: 0; }
-  .sk-note { margin: 4px 0 18px !important; font-size: 15px; min-height: 46px; }
-  .sk-row { display: block; padding: 18px 0 24px; }
-  .sk-row h3 { font-size: 15px; padding: 0 0 8px; }
-  .sk-row ul { font-size: clamp(25px, 7.4vw, 40px); }
+  .gd h2 { position: static; padding: 40px var(--gd-pad) 0; font-size: clamp(50px, 16.6vw, 104px); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .sk *, .sk *::before { transition: none !important; }
-}
+@media (max-width: 809.98px) { .gd { margin: 0 -16px; } }

@@ -1603,84 +1603,40 @@
 </template>
 <script src="/js/journey.js"></script>
 
-<!-- "Technical skills": shown inside #skills in place of the original list. Edit the text here.
-     data-in lists the projects that use a skill: brainly, devprep, crevo, horizon, fyp. -->
+<!-- "Technical skills": a garden shown inside #skills in place of the original list. Edit the text here.
+     Each skill becomes a leaf, the first one nearest the ground. data-bloom: how open the lily gets
+     (0 to 140), data-scale: its size, data-flip: mirrored. -->
 <template id="skills-template">
-<div class="sk">
-  <div class="sk-side">
-    <h2>Technical skills</h2>
-    <p class="sk-hint">Pick a project to see what it runs on.</p>
-    <ul class="sk-projects">
-      <li><button type="button" data-project="brainly">Brainly AI</button></li>
-      <li><button type="button" data-project="devprep">DevPrep</button></li>
-      <li><button type="button" data-project="crevo">Crevo</button></li>
-      <li><button type="button" data-project="horizon">Horizon</button></li>
-      <li><button type="button" data-project="fyp">Find Your Portfolio</button></li>
-    </ul>
-    <p class="sk-note" aria-live="polite">Or pick a skill to see where I used it.</p>
-  </div>
-  <div class="sk-index">
-    <section class="sk-row">
+<div class="gd">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gd-light"><stop stop-color="#5d7c33"/><stop offset="1" stop-color="#86a351"/></linearGradient>
+    <linearGradient id="gd-dark"><stop stop-color="#2c4319"/><stop offset="1" stop-color="#4f6d2c"/></linearGradient>
+  </defs></svg>
+  <h2>Technical skills</h2>
+  <div class="gd-field">
+    <section class="gd-plant" data-bloom="100" data-scale="0.94" data-flip>
       <h3>Languages</h3>
-      <ul>
-        <li data-in="brainly devprep crevo horizon fyp">TypeScript</li>
-        <li data-in="brainly">JavaScript</li>
-        <li>C++</li>
-        <li data-in="brainly devprep crevo horizon fyp">HTML</li>
-        <li data-in="brainly devprep crevo horizon fyp">CSS</li>
-      </ul>
+      <ul><li>TypeScript</li><li>JavaScript</li><li>C++</li><li>HTML</li><li>CSS</li></ul>
     </section>
-    <section class="sk-row">
+    <section class="gd-plant" data-bloom="74" data-scale="0.88" data-flip>
       <h3>Frontend</h3>
-      <ul>
-        <li data-in="brainly devprep crevo horizon fyp">React</li>
-        <li data-in="brainly devprep crevo horizon fyp">Next.js</li>
-        <li data-in="brainly devprep horizon">Tailwind CSS</li>
-      </ul>
+      <ul><li>React</li><li>Next.js</li><li>Tailwind CSS</li></ul>
     </section>
-    <section class="sk-row">
+    <section class="gd-plant" data-bloom="124" data-scale="1">
       <h3>Backend</h3>
-      <ul>
-        <li data-in="brainly devprep crevo">Node.js</li>
-        <li data-in="brainly devprep crevo">Express.js</li>
-        <li data-in="brainly devprep crevo horizon fyp">REST APIs</li>
-        <li data-in="devprep">WebSockets</li>
-        <li data-in="brainly devprep">JWT Auth</li>
-        <li data-in="brainly devprep crevo horizon">Zod</li>
-      </ul>
+      <ul><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>WebSockets</li><li>JWT Auth</li><li>Zod</li></ul>
     </section>
-    <section class="sk-row">
+    <section class="gd-plant" data-bloom="86" data-scale="0.93" data-flip>
       <h3>Databases and ORM</h3>
-      <ul>
-        <li data-in="brainly devprep crevo fyp">PostgreSQL</li>
-        <li>MongoDB</li>
-        <li data-in="brainly devprep crevo">Prisma ORM</li>
-        <li data-in="brainly crevo">Vector Search</li>
-      </ul>
+      <ul><li>PostgreSQL</li><li>MongoDB</li><li>Prisma ORM</li><li>Vector Search</li></ul>
     </section>
-    <section class="sk-row">
+    <section class="gd-plant" data-bloom="112" data-scale="0.97">
       <h3>AI integration</h3>
-      <ul>
-        <li data-in="brainly devprep crevo horizon">Gemini API</li>
-        <li data-in="brainly devprep">Groq Whisper</li>
-        <li data-in="brainly devprep crevo horizon">LLM Prompt Engineering</li>
-        <li data-in="brainly crevo">RAG</li>
-        <li data-in="brainly crevo">Semantic Search</li>
-      </ul>
+      <ul><li>Gemini API</li><li>Groq Whisper</li><li>RAG</li><li>Semantic Search</li><li>LLM Prompt Engineering</li></ul>
     </section>
-    <section class="sk-row">
+    <section class="gd-plant" data-bloom="140" data-scale="1.1">
       <h3>Engineering practices</h3>
-      <ul>
-        <li data-in="brainly devprep crevo horizon fyp">Git</li>
-        <li data-in="brainly devprep crevo horizon fyp">GitHub</li>
-        <li>Postman</li>
-        <li data-in="brainly devprep crevo">pnpm</li>
-        <li data-in="devprep">Turborepo</li>
-        <li data-in="brainly devprep crevo horizon fyp">Vercel</li>
-        <li>Railway</li>
-        <li>VS Code</li>
-        <li data-in="brainly">AWS</li>
-      </ul>
+      <ul><li>Git</li><li>GitHub</li><li>Postman</li><li>pnpm</li><li>Turborepo</li><li>Vercel</li><li>Railway</li><li>VS Code</li><li>AWS</li></ul>
     </section>
   </div>
 </div>
