@@ -31,6 +31,7 @@
 	</script>
 	
 	<link rel="stylesheet" href="/css/journey.css">
+	<link rel="stylesheet" href="/css/skills.css">
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
@@ -1601,6 +1602,90 @@
 </div>
 </template>
 <script src="/js/journey.js"></script>
+
+<!-- "Technical skills": shown inside #skills in place of the original list. Edit the text here.
+     data-in lists the projects that use a skill: brainly, devprep, crevo, horizon, fyp. -->
+<template id="skills-template">
+<div class="sk">
+  <div class="sk-side">
+    <h2>Technical skills</h2>
+    <p class="sk-hint">Pick a project to see what it runs on.</p>
+    <ul class="sk-projects">
+      <li><button type="button" data-project="brainly">Brainly AI</button></li>
+      <li><button type="button" data-project="devprep">DevPrep</button></li>
+      <li><button type="button" data-project="crevo">Crevo</button></li>
+      <li><button type="button" data-project="horizon">Horizon</button></li>
+      <li><button type="button" data-project="fyp">Find Your Portfolio</button></li>
+    </ul>
+    <p class="sk-note" aria-live="polite">Or pick a skill to see where I used it.</p>
+  </div>
+  <div class="sk-index">
+    <section class="sk-row">
+      <h3>Languages</h3>
+      <ul>
+        <li data-in="brainly devprep crevo horizon fyp">TypeScript</li>
+        <li data-in="brainly">JavaScript</li>
+        <li>C++</li>
+        <li data-in="brainly devprep crevo horizon fyp">HTML</li>
+        <li data-in="brainly devprep crevo horizon fyp">CSS</li>
+      </ul>
+    </section>
+    <section class="sk-row">
+      <h3>Frontend</h3>
+      <ul>
+        <li data-in="brainly devprep crevo horizon fyp">React</li>
+        <li data-in="brainly devprep crevo horizon fyp">Next.js</li>
+        <li data-in="brainly devprep horizon">Tailwind CSS</li>
+      </ul>
+    </section>
+    <section class="sk-row">
+      <h3>Backend</h3>
+      <ul>
+        <li data-in="brainly devprep crevo">Node.js</li>
+        <li data-in="brainly devprep crevo">Express.js</li>
+        <li data-in="brainly devprep crevo horizon fyp">REST APIs</li>
+        <li data-in="devprep">WebSockets</li>
+        <li data-in="brainly devprep">JWT Auth</li>
+        <li data-in="brainly devprep crevo horizon">Zod</li>
+      </ul>
+    </section>
+    <section class="sk-row">
+      <h3>Databases and ORM</h3>
+      <ul>
+        <li data-in="brainly devprep crevo fyp">PostgreSQL</li>
+        <li>MongoDB</li>
+        <li data-in="brainly devprep crevo">Prisma ORM</li>
+        <li data-in="brainly crevo">Vector Search</li>
+      </ul>
+    </section>
+    <section class="sk-row">
+      <h3>AI integration</h3>
+      <ul>
+        <li data-in="brainly devprep crevo horizon">Gemini API</li>
+        <li data-in="brainly devprep">Groq Whisper</li>
+        <li data-in="brainly devprep crevo horizon">LLM Prompt Engineering</li>
+        <li data-in="brainly crevo">RAG</li>
+        <li data-in="brainly crevo">Semantic Search</li>
+      </ul>
+    </section>
+    <section class="sk-row">
+      <h3>Engineering practices</h3>
+      <ul>
+        <li data-in="brainly devprep crevo horizon fyp">Git</li>
+        <li data-in="brainly devprep crevo horizon fyp">GitHub</li>
+        <li>Postman</li>
+        <li data-in="brainly devprep crevo">pnpm</li>
+        <li data-in="devprep">Turborepo</li>
+        <li data-in="brainly devprep crevo horizon fyp">Vercel</li>
+        <li>Railway</li>
+        <li>VS Code</li>
+        <li data-in="brainly">AWS</li>
+      </ul>
+    </section>
+  </div>
+</div>
+</template>
+<script src="/js/skills.js"></script>
 
 <!-- Projects section: scroll reveals and hover light (cards themselves unchanged) -->
 <style>
