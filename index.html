@@ -30,6 +30,7 @@
 		})();
 	</script>
 	
+	<link rel="stylesheet" href="/css/journey.css">
 	<!-- Start of headStart -->
     
     <!-- End of headStart -->
@@ -1546,6 +1547,60 @@
   observer.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+
+<!-- "My journey": shown inside #about in place of the original bloom block. Edit the text here. -->
+<template id="journey-template">
+<div class="jr" id="journey">
+  <div class="jr-back" aria-hidden="true"><svg class="jr-vine"></svg></div>
+  <div class="jr-stage">
+    <div class="jr-end" role="img">Still blooming</div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="jr-front">
+    <svg class="jr-vine" aria-hidden="true"></svg>
+    <div class="jr-intro">
+      <h2>I'd rather build it than talk about it</h2>
+      <p class="jr-lead">Full-stack developer, still a student, already shipping. I learn fastest with something real on the line.</p>
+    </div>
+    <h3 class="jr-title">My journey</h3>
+    <article class="jr-step">
+      <h4>Programming</h4>
+      <p>Where it all began. I got into competitive programming, started doing LeetCode, and kept going past 550 problems.</p>
+    </article>
+    <article class="jr-step">
+      <h4>Full stack</h4>
+      <p>Then I learned to build the whole thing: React and Next.js in front, Node.js, Express and PostgreSQL behind.</p>
+    </article>
+    <article class="jr-step">
+      <a href="#projects" data-project="brainly">
+        <h4>Brainly AI</h4>
+        <p>A second brain that remembers what I save. Hybrid search across 9 content types.</p>
+        <img class="jr-shot" src="/images/previews/brainly.webp" alt="Brainly AI home page" width="1600" height="3200" loading="lazy" decoding="async">
+      </a>
+    </article>
+    <article class="jr-step">
+      <a href="#projects" data-project="devprep">
+        <h4>DevPrep</h4>
+        <p>Mock interviews, out loud, with an AI that listens, replies and scores every answer.</p>
+        <img class="jr-shot" src="/images/previews/devprep.webp" alt="DevPrep home page" width="1600" height="3200" loading="lazy" decoding="async">
+      </a>
+    </article>
+    <article class="jr-step">
+      <a href="#projects" data-project="crevo">
+        <h4>Crevo</h4>
+        <p>An AI operating system for creators: inbox, brand deals, content and calendar in one place.</p>
+        <img class="jr-shot" src="/images/previews/crevo.webp" alt="Crevo home page" width="1600" height="3200" loading="lazy" decoding="async">
+      </a>
+    </article>
+    <article class="jr-step">
+      <h4>Open source</h4>
+      <div class="when">October 2026 to now</div>
+      <p>Now I build in the open too. I contribute to Meshery, a cloud native project in the CNCF, and to AOSSIE, an open source community.</p>
+    </article>
+  </div>
+</div>
+</template>
+<script src="/js/journey.js"></script>
 
 <!-- Projects section: scroll reveals and hover light (cards themselves unchanged) -->
 <style>
